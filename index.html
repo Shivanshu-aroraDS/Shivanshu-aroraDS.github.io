@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Authentic9 — We Protect Your Mark</title>
+<meta name="description" content="Authentic9 provides expert trademark registration, protection, and legal advisory services. We protect your mark."/>
+<meta property="og:title" content="Authentic9 — We Protect Your Mark"/>
+<meta property="og:description" content="Expert trademark services for businesses and individuals. Protect your brand identity with Authentic9."/>
+<meta property="og:type" content="website"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #112240;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-pale: #f5ecd7;
+    --cream: #faf8f4;
+    --text: #1a1a2e;
+    --text-muted: #5a6070;
+    --white: #ffffff;
+    --border: rgba(201,168,76,0.2);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  h1,h2,h3,h4 { font-family: 'Cormorant Garamond', serif; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 72px;
+    background: rgba(10,22,40,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    transition: all .3s;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--white);
+    letter-spacing: .04em;
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 400; letter-spacing: .06em;
+    color: rgba(255,255,255,0.75); text-decoration: none;
+    text-transform: uppercase; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold); color: var(--navy) !important;
+    padding: 8px 20px; border-radius: 2px; font-weight: 500 !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--white); transition: .3s; }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 120px 5vw 80px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,168,76,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0; opacity: .04;
+    background-image: linear-gradient(var(--gold) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-inner { max-width: 1100px; margin: 0 auto; width: 100%; position: relative; z-index: 2; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold); font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 2px; margin-bottom: 28px;
+  }
+
+  .hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: pulse 2s infinite; }
+
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+  .hero h1 {
+    font-size: clamp(42px, 7vw, 86px);
+    font-weight: 600; line-height: 1.05;
+    color: var(--white); margin-bottom: 8px;
+  }
+
+  .hero h1 em { font-style: italic; color: var(--gold); }
+
+  .hero-sub {
+    font-size: clamp(15px, 2vw, 18px); color: rgba(255,255,255,0.55);
+    max-width: 520px; line-height: 1.7; margin: 20px 0 44px;
+    font-weight: 300;
+  }
+
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    padding: 14px 36px; font-size: 14px; font-weight: 500;
+    letter-spacing: .05em; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px;
+    transition: background .2s, transform .2s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent; color: var(--white);
+    padding: 14px 36px; font-size: 14px; font-weight: 400;
+    letter-spacing: .05em; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: border-color .2s, transform .2s;
+    cursor: pointer;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-1px); }
+
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 72px;
+    padding-top: 40px; border-top: 1px solid rgba(201,168,76,0.15);
+    flex-wrap: wrap;
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px; font-weight: 600; color: var(--gold); line-height: 1;
+  }
+
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.45); letter-spacing: .08em; text-transform: uppercase; margin-top: 4px; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 5vw; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-tag {
+    font-size: 11px; font-weight: 500; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--gold);
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .section-tag::after { content: ''; flex: 0 0 32px; height: 1px; background: var(--gold); }
+
+  .section-title {
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 600; line-height: 1.1;
+    color: var(--navy); margin-bottom: 20px;
+  }
+
+  .section-title.light { color: var(--white); }
+
+  .section-desc {
+    font-size: 16px; color: var(--text-muted); max-width: 560px;
+    line-height: 1.75; font-weight: 300;
+  }
+
+  .section-desc.light { color: rgba(255,255,255,0.55); }
+
+  /* ── SERVICES ── */
+  #services { background: var(--white); }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2px; margin-top: 60px;
+    border: 1px solid var(--border);
+  }
+
+  .service-card {
+    padding: 40px 36px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    position: relative; overflow: hidden;
+    transition: background .3s;
+    cursor: default;
+  }
+
+  .service-card:hover { background: var(--gold-pale); }
+
+  .service-card:hover .service-icon { background: var(--gold); color: var(--white); }
+
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px; font-weight: 700;
+    color: rgba(201,168,76,0.08);
+    position: absolute; top: 16px; right: 24px;
+    line-height: 1; pointer-events: none;
+  }
+
+  .service-icon {
+    width: 48px; height: 48px; border-radius: 2px;
+    background: var(--navy); color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 20px;
+    transition: background .3s, color .3s;
+  }
+
+  .service-card h3 {
+    font-size: 22px; font-weight: 600; color: var(--navy);
+    margin-bottom: 12px;
+  }
+
+  .service-card p { font-size: 14px; color: var(--text-muted); line-height: 1.7; font-weight: 300; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--navy); }
+
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center; margin-top: 60px;
+  }
+
+  .about-image-wrap {
+    position: relative;
+  }
+
+  .about-image-box {
+    width: 100%; aspect-ratio: 4/5;
+    background: var(--navy-mid);
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.15); font-size: 14px; letter-spacing: .05em;
+    position: relative; overflow: hidden;
+  }
+
+  .about-image-box::after {
+    content: '';
+    position: absolute; bottom: -20px; right: -20px;
+    width: 60%; height: 60%;
+    border: 1px solid rgba(201,168,76,0.15);
+    pointer-events: none;
+  }
+
+  .about-image-icon {
+    font-size: 64px; opacity: .15;
+  }
+
+  .about-badge {
+    position: absolute; bottom: 24px; left: -28px;
+    background: var(--gold); color: var(--navy);
+    padding: 16px 20px; min-width: 140px;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .about-badge-num { font-size: 36px; font-weight: 700; line-height: 1; }
+  .about-badge-text { font-size: 12px; font-weight: 400; margin-top: 2px; }
+
+  .about-content { color: var(--white); }
+
+  .about-points { margin: 32px 0; display: flex; flex-direction: column; gap: 16px; }
+
+  .about-point {
+    display: flex; gap: 14px; align-items: flex-start;
+    font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.6;
+  }
+
+  .about-point::before {
+    content: ''; min-width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); margin-top: 7px;
+  }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--cream); }
+
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px; margin-top: 60px;
+  }
+
+  .testi-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 36px 32px;
+    position: relative;
+    transition: box-shadow .3s, transform .3s;
+  }
+
+  .testi-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(10,22,40,0.08); }
+
+  .testi-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px; line-height: .7;
+    color: var(--gold); margin-bottom: 16px; display: block;
+  }
+
+  .testi-text {
+    font-size: 15px; color: var(--text-muted);
+    line-height: 1.75; font-weight: 300; font-style: italic;
+    margin-bottom: 28px;
+  }
+
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--navy); display: flex; align-items: center;
+    justify-content: center; font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 600; color: var(--gold); flex-shrink: 0;
+  }
+
+  .testi-name { font-weight: 500; font-size: 14px; color: var(--navy); }
+  .testi-role { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  .testi-stars { color: var(--gold); font-size: 13px; margin-bottom: 20px; letter-spacing: 2px; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--navy); }
+
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1.4fr;
+    gap: 80px; margin-top: 60px;
+  }
+
+  .contact-info { color: var(--white); }
+
+  .contact-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    margin-bottom: 28px;
+  }
+
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 2px;
+    background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.2);
+    color: var(--gold); display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+
+  .contact-item-label { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,0.35); margin-bottom: 4px; }
+  .contact-item-val { font-size: 15px; color: var(--white); font-weight: 300; }
+
+  /* ── FORM ── */
+  .contact-form {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 40px;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .form-group { margin-bottom: 20px; }
+
+  .form-group label {
+    display: block; font-size: 11px; text-transform: uppercase;
+    letter-spacing: .1em; color: rgba(255,255,255,0.4); margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%; background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,168,76,0.2); color: var(--white);
+    padding: 12px 16px; font-size: 14px; font-family: 'DM Sans', sans-serif;
+    border-radius: 0; outline: none;
+    transition: border-color .2s;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--gold); }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.2); }
+
+  .form-group select option { background: var(--navy); color: var(--white); }
+
+  .form-group textarea { resize: vertical; min-height: 120px; }
+
+  .form-submit {
+    width: 100%; background: var(--gold); color: var(--navy);
+    border: none; padding: 16px; font-size: 14px; font-weight: 500;
+    letter-spacing: .08em; text-transform: uppercase;
+    cursor: pointer; border-radius: 0; font-family: 'DM Sans', sans-serif;
+    transition: background .2s;
+  }
+
+  .form-submit:hover { background: var(--gold-light); }
+
+  .form-msg {
+    text-align: center; padding: 14px; margin-top: 16px;
+    font-size: 14px; display: none; border-radius: 2px;
+  }
+
+  .form-msg.success { background: rgba(29,158,117,0.15); color: #5DCAA5; border: 1px solid rgba(29,158,117,0.3); }
+  .form-msg.error   { background: rgba(226,75,74,0.15);  color: #F09595; border: 1px solid rgba(226,75,74,0.3); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060e1c;
+    padding: 60px 5vw 32px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .footer-inner { max-width: 1100px; margin: 0 auto; }
+
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 48px;
+  }
+
+  .footer-brand p {
+    font-size: 13px; color: rgba(255,255,255,0.35);
+    line-height: 1.7; max-width: 280px; margin-top: 12px; font-weight: 300;
+  }
+
+  .footer-col h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px; color: var(--white); margin-bottom: 20px;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    font-size: 13px; color: rgba(255,255,255,0.35);
+    text-decoration: none; transition: color .2s;
+  }
+  .footer-col ul li a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+
+  .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.2); }
+
+  .footer-socials { display: flex; gap: 12px; }
+
+  .social-link {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.2);
+    color: rgba(255,255,255,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; text-decoration: none;
+    transition: border-color .2s, color .2s;
+  }
+
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--navy); padding: 24px 5vw; gap: 20px; border-top: 1px solid rgba(201,168,76,0.1); }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .about-badge { left: 0; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .hero-stats { gap: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">Authentic<span>9</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner hero">
+    <div class="hero-badge">Trusted Trademark Specialists</div>
+    <h1>We Protect<br/><em>Your Mark.</em></h1>
+    <p class="hero-sub">Authentic9 delivers end-to-end trademark registration, brand protection, and intellectual property advisory — so your identity stays exclusively yours.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Protect My Brand</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Trademarks Filed</div>
+      </div>
+      <div>
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Success Rate</div>
+      </div>
+      <div>
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">300+</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="fade-in">
+      <div class="section-tag">What We Do</div>
+      <h2 class="section-title">Comprehensive Trademark Services</h2>
+      <p class="section-desc">From initial search to full registration and beyond — we handle every step of protecting your intellectual property.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card fade-in">
+        <div class="service-num">01</div>
+        <div class="service-icon">™</div>
+        <h3>Trademark Registration</h3>
+        <p>End-to-end filing of your trademark application with the relevant intellectual property office. We handle documentation, classification, and follow-up so you don't have to.</p>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-num">02</div>
+        <div class="service-icon">🔍</div>
+        <h3>Trademark Search</h3>
+        <p>Comprehensive pre-filing search across databases to identify conflicts and assess registrability before you invest in your brand identity.</p>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-num">03</div>
+        <div class="service-icon">🛡</div>
+        <h3>Brand Protection</h3>
+        <p>Ongoing monitoring of your registered mark to detect and act against infringement, counterfeits, and unauthorised use of your intellectual property.</p>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-num">04</div>
+        <div class="service-icon">⚖</div>
+        <h3>Legal Advisory</h3>
+        <p>Expert guidance on trademark law, cease-and-desist notices, opposition proceedings, and dispute resolution to defend your rights effectively.</p>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-num">05</div>
+        <div class="service-icon">🌐</div>
+        <h3>International Filing</h3>
+        <p>Expand your protection globally through the Madrid Protocol and direct national filings. We coordinate multi-jurisdiction strategies tailored to your business.</p>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-num">06</div>
+        <div class="service-icon">📋</div>
+        <h3>Trademark Renewal</h3>
+        <p>Timely renewal management to ensure your trademark registrations never lapse. We track deadlines and handle all paperwork on your behalf.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-image-wrap fade-in">
+        <div class="about-image-box">
+          <div class="about-image-icon">⚖</div>
+        </div>
+        <div class="about-badge">
+          <div class="about-badge-num">12+</div>
+          <div class="about-badge-text">Years in IP Law</div>
+        </div>
+      </div>
+      <div class="about-content fade-in">
+        <div class="section-tag" style="color:var(--gold)">About Authentic9</div>
+        <h2 class="section-title light">Your Brand Identity<br/>Is Our Business</h2>
+        <p class="section-desc light">Authentic9 was founded with a singular mission — to make world-class trademark protection accessible to businesses of every size. We combine deep legal expertise with a client-first approach to safeguard what matters most: your brand.</p>
+        <div class="about-points">
+          <div class="about-point">Our team of experienced IP attorneys has successfully registered over 500 trademarks across 30+ countries, spanning industries from technology and fashion to food and pharmaceuticals.</div>
+          <div class="about-point">We believe in transparency — no hidden fees, no legal jargon. Every client receives a clear roadmap and dedicated support throughout the entire process.</div>
+          <div class="about-point">Authentic9 is committed to staying ahead of evolving IP regulations so your brand protection is always current, comprehensive, and enforceable.</div>
+        </div>
+        <a href="#contact" class="btn-primary" style="display:inline-block;text-decoration:none">Start Your Protection</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <div class="fade-in" style="text-align:center; max-width:600px; margin:0 auto 60px;">
+      <div class="section-tag" style="justify-content:center">Client Stories</div>
+      <h2 class="section-title">Trusted by Businesses<br/>Across India</h2>
+    </div>
+    <div class="testimonials-grid">
+
+      <div class="testi-card fade-in">
+        <div class="testi-stars">★★★★★</div>
+        <span class="testi-quote">"</span>
+        <p class="testi-text">Authentic9 made the entire trademark registration process effortless. They handled everything professionally and kept us informed at every stage. Our brand is now fully protected.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">RK</div>
+          <div>
+            <div class="testi-name">Rohit Kapoor</div>
+            <div class="testi-role">Founder, Kapoor Textile Co.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card fade-in">
+        <div class="testi-stars">★★★★★</div>
+        <span class="testi-quote">"</span>
+        <p class="testi-text">We had a complex international filing requirement. Authentic9's team navigated it seamlessly across three countries. Highly knowledgeable and extremely responsive team.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">PS</div>
+          <div>
+            <div class="testi-name">Priya Sharma</div>
+            <div class="testi-role">CEO, Veda Wellness Pvt. Ltd.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card fade-in">
+        <div class="testi-stars">★★★★★</div>
+        <span class="testi-quote">"</span>
+        <p class="testi-text">Someone was using our brand name without permission. Authentic9 resolved the dispute quickly and professionally. Their legal advisory saved us from significant losses.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AM</div>
+          <div>
+            <div class="testi-name">Arjun Mehta</div>
+            <div class="testi-role">Director, NovaTech Solutions</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="fade-in" style="text-align:center; max-width:600px; margin:0 auto 60px;">
+      <div class="section-tag" style="justify-content:center; color:var(--gold)">Get In Touch</div>
+      <h2 class="section-title light">Ready to Protect<br/>Your Brand?</h2>
+      <p class="section-desc light" style="margin:0 auto">Fill in the form below and our team will get back to you within 24 hours.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info fade-in">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-item-label">Office</div>
+            <div class="contact-item-val">123 IP Tower, Connaught Place<br/>New Delhi – 110001</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-item-label">Phone</div>
+            <div class="contact-item-val">+91 98100 00000</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉</div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-val">hello@authentic9.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-item-label">Working Hours</div>
+            <div class="contact-item-val">Mon – Sat: 9:00 AM – 6:00 PM</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-in">
+        <div class="contact-form">
+          <form id="queryForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" id="fname" placeholder="Your name" required/>
+              </div>
+              <div class="form-group">
+                <label>Email Address *</label>
+                <input type="email" id="femail" placeholder="you@email.com" required/>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="fphone" placeholder="+91 98100 00000"/>
+              </div>
+              <div class="form-group">
+                <label>Service Interested In</label>
+                <select id="fservice">
+                  <option value="">Select a service</option>
+                  <option>Trademark Registration</option>
+                  <option>Trademark Search</option>
+                  <option>Brand Protection</option>
+                  <option>Legal Advisory</option>
+                  <option>International Filing</option>
+                  <option>Trademark Renewal</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Company / Brand Name</label>
+              <input type="text" id="fcompany" placeholder="Your brand or company name"/>
+            </div>
+            <div class="form-group">
+              <label>Your Message *</label>
+              <textarea id="fmessage" placeholder="Tell us about your trademark needs..." required></textarea>
+            </div>
+            <button type="submit" class="form-submit" id="submitBtn">Send Enquiry</button>
+            <div class="form-msg" id="formMsg"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#home" class="nav-logo" style="font-size:26px">Authentic<span>9</span></a>
+        <p>We protect your mark. Expert trademark registration, brand protection, and IP advisory services for businesses across India and beyond.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Trademark Registration</a></li>
+          <li><a href="#services">Trademark Search</a></li>
+          <li><a href="#services">Brand Protection</a></li>
+          <li><a href="#services">Legal Advisory</a></li>
+          <li><a href="#services">International Filing</a></li>
+          <li><a href="#services">Trademark Renewal</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Authentic9. All rights reserved.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-link" title="LinkedIn">in</a>
+        <a href="#" class="social-link" title="Twitter">𝕏</a>
+        <a href="#" class="social-link" title="Instagram">ig</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // NAV toggle
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Close nav on link click (mobile)
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // FORM → Google Sheets
+  // INSTRUCTIONS: Replace the URL below with your own Google Apps Script Web App URL
+  // See: https://docs.google.com/spreadsheets — Tools > Apps Script > Deploy as Web App
+  const SHEET_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+
+  document.getElementById('queryForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    const msg = document.getElementById('formMsg');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    const payload = {
+      name:    document.getElementById('fname').value,
+      email:   document.getElementById('femail').value,
+      phone:   document.getElementById('fphone').value,
+      service: document.getElementById('fservice').value,
+      company: document.getElementById('fcompany').value,
+      message: document.getElementById('fmessage').value,
+      date:    new Date().toLocaleString('en-IN')
+    };
+
+    // If no sheet URL set, show success anyway (for testing)
+    if (SHEET_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
+      setTimeout(() => {
+        msg.style.display = 'block';
+        msg.className = 'form-msg success';
+        msg.textContent = '✓ Thank you! Your enquiry has been received. We will contact you within 24 hours.';
+        document.getElementById('queryForm').reset();
+        btn.textContent = 'Send Enquiry';
+        btn.disabled = false;
+      }, 1000);
+      return;
+    }
+
+    try {
+      await fetch(SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      msg.style.display = 'block';
+      msg.className = 'form-msg success';
+      msg.textContent = '✓ Thank you! Your enquiry has been received. We will contact you within 24 hours.';
+      document.getElementById('queryForm').reset();
+    } catch(err) {
+      msg.style.display = 'block';
+      msg.className = 'form-msg error';
+      msg.textContent = '✗ Something went wrong. Please email us directly at hello@authentic9.com';
+    }
+    btn.textContent = 'Send Enquiry';
+    btn.disabled = false;
+  });
+</script>
+</body>
+</html>
